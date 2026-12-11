@@ -90,9 +90,10 @@ Fontes utilizadas: **Sora** para títulos e **Inter** para textos.
 
 ```text
 .
-├── index.html   # Estrutura, estilos e scripts do site
 ├── README.md    # Documentação do projeto
-└── logo.png     # Opcional: logo oficial, caso prefira usá-lo
+├── index.html   # Estrutura, estilos e scripts do site
+├── script.js    # Menu mobile, FAQ, animações e formulário do WhatsApp
+└── styles.css   # Estilos, layout e paleta de cores
 ```
 
 ## Como executar localmente
