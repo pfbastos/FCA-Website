@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendário 2027 | FCA - Gestão de Condomínios</title>
+<meta name="description" content="Calendário 2027 da FCA: feriados, aniversários de síndicos, assembleias e planejamento de condomínios." />
+<meta name="theme-color" content="#161E3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--dark:#161E3E;--purple:#5A4B8C;--purple-2:#3D4670;--purple-light:#CFC6EE;--lavender:#EFEBF7;--bg:#F7F7FA;--white:#fff;--text:#1E293B;--muted:#64748B;--line:#E2E8F0;--radius:16px;--shadow:0 10px 30px rgba(22,30,62,.10);--logo-color:var(--dark);--logo-accent:var(--purple-2)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1140px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15;color:var(--dark)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--purple)}
+.section-title{font-size:clamp(1.7rem,4vw,2.4rem);margin:.4rem 0 .8rem}
+.section-sub{color:var(--muted);max-width:680px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.92rem;border:0;cursor:pointer;transition:.2s;background:none;font-family:inherit}
+.btn-sm{padding:.6rem 1.15rem}
+.btn-primary{background:var(--purple);color:#fff}.btn-primary:hover{background:var(--dark);transform:translateY(-2px)}
+.btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{background:var(--purple)}
+.btn-outline-l{border:2px solid var(--line);color:var(--dark);background:#fff}.btn-outline-l:hover{border-color:var(--purple);color:var(--purple)}
+.btn-danger{background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3}.btn-danger:hover{background:#FFE4E6}
+/* Header igual ao site FCA */
+header{position:sticky;top:0;z-index:1000;background:#fff;transition:.2s}
+header.scrolled{box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+.logo{display:flex;align-items:center;gap:.65rem;color:var(--logo-color)}
+.logo-icon{height:46px;width:auto;flex:none}
+.logo-text{font-family:'Sora',sans-serif;font-weight:800;font-size:1.75rem;letter-spacing:.02em;color:var(--purple);line-height:1}
+.logo-text small{display:block;font-family:'Inter',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.22em;color:#71717A;text-transform:uppercase;margin-top:.3rem}
+.logo-light{--logo-color:#fff;--logo-accent:#A99BD6}.logo-light .logo-text{color:#fff}.logo-light .logo-text small{color:rgba(255,255,255,.65)}
+nav{display:flex;gap:1.6rem;font-size:.95rem;font-weight:600;color:var(--dark);align-items:center}
+nav a:hover{color:var(--purple)}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--dark)}
+/* Hero */
+.hero{background:linear-gradient(rgba(22,30,62,.95),rgba(90,75,140,.88)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1800&auto=format&fit=crop') center/cover;color:#fff;padding:3.8rem 0 3.2rem}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);max-width:760px;margin:.7rem 0 .8rem}
+.hero h1 span,.hero .eyebrow{color:var(--purple-light)}
+.hero p{max-width:640px;color:rgba(255,255,255,.85)}
+/* Calendario */
+.section{padding:3.5rem 0}.section.alt{background:var(--bg)}
+.cal-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:1.4rem;margin-top:1.5rem}
+.toolbar{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.period-title{font-family:'Sora',sans-serif;font-size:1.35rem;color:var(--dark);text-align:center;min-width:210px}
+.nav-group{display:flex;gap:.5rem;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--dark)}
+.icon-btn:hover{background:var(--lavender)}.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.segmented{display:inline-flex;background:var(--lavender);border-radius:999px;padding:4px;gap:2px}
+.segmented button{border:0;background:transparent;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--purple-2);font-family:inherit}
+.segmented button.active{background:var(--dark);color:#fff}
+.legend{flex-wrap:wrap;display:flex;gap:.6rem 1.3rem;align-items:center;padding:1rem .2rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem;font-size:.9rem}
+.legend-title{font-weight:800;color:var(--dark);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.legend-item{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.dow-head,.month-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.dow-head{margin-bottom:.5rem}
+.dow-head span{text-align:center;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.4rem 0}
+.dow-head span.weekend{color:#BE123C}
+.day-cell{position:relative;border:1px solid #EEF2F7;background:#fff;min-height:104px;padding:.6rem;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:.35rem}
+.day-cell:hover{background:var(--lavender)}.day-cell.blank{background:#FBFBFD;cursor:default}
+.day-cell.selected{outline:2px solid var(--purple);outline-offset:-2px;background:#F5F2FF}
+.day-cell.today .day-num{background:var(--purple);color:#fff}
+.day-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--dark);font-size:.95rem}
+.day-dow{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.day-cell.weekend .day-num{color:#BE123C}.day-cell.weekend.today .day-num{color:#fff}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
+.mini-title{font-size:.72rem;color:var(--purple-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.8rem}
+.week-day{border:1px solid var(--line);border-radius:14px;padding:.9rem;min-height:170px;background:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.week-day:hover{border-color:var(--purple-light);background:#FBFAFF}.week-day.selected{outline:2px solid var(--purple)}
+.week-day strong{color:var(--dark);display:block}.week-day .wd{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);font-weight:800}
+.week-day ul{list-style:none;margin-top:.7rem;display:grid;gap:.45rem}
+.week-day li{font-size:.8rem;display:flex;gap:.4rem;align-items:flex-start}
+.empty-day{color:var(--muted);font-size:.82rem;margin-top:.7rem}
+.year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.mini-month{border:1px solid var(--line);border-radius:14px;padding:1rem;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.mini-month:hover{border-color:var(--purple);box-shadow:var(--shadow)}
+.mini-month h3{font-size:1rem;margin-bottom:.6rem;text-transform:capitalize}
+.mini-head,.mini-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.mini-head span{font-size:.62rem;font-weight:800;color:var(--muted)}
+.mini-days span{font-size:.75rem;padding:.22rem 0;color:var(--text);position:relative}
+.mini-days span.out{color:transparent}
+.mini-days span.has{font-weight:800}
+.mini-days span.has::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:5px;height:5px;border-radius:50%;background:var(--purple)}
+.mini-days span.sun{color:#BE123C}
+/* Cards / admin */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
+.card-icon{width:52px;height:52px;border-radius:14px;background:var(--lavender);display:grid;place-items:center;font-size:1.4rem;margin-bottom:1rem}
+.card p{color:var(--muted);font-size:.94rem}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);display:grid;gap:1rem}
+label{font-size:.9rem;font-weight:600;color:var(--dark);display:grid;gap:.35rem}
+input,textarea,select{font:400 1rem 'Inter',sans-serif;padding:.8rem .95rem;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff}
+input[type=color]{padding:.3rem;height:48px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--purple);border-color:transparent}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}.check input{width:auto;margin-top:.25rem}
+.admin-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem;margin-top:2rem;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:1rem}
+.cat-row,.event-row{display:flex;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #EEF2F7}
+.cat-row input[type=text]{flex:1}.cat-row input[type=color]{width:64px;flex:none}
+.event-row{align-items:flex-start;justify-content:space-between}
+.event-row .meta{font-size:.82rem;color:var(--muted)}
+.row-actions{display:flex;gap:.4rem;flex:none}
+.small-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;font-size:.8rem;font-family:inherit}
+.small-btn:hover{background:var(--lavender)}.small-btn.danger{color:#BE123C}
+.hint{font-size:.85rem;color:var(--muted);background:var(--lavender);border-radius:12px;padding:.9rem 1rem}
+.hidden{display:none!important}
+.modal-back{position:fixed;inset:0;background:rgba(22,30,62,.55);z-index:2000;display:grid;place-items:center;padding:1rem}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:2rem;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.day-event{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:.9rem}
+.day-event p{color:var(--muted);font-size:.92rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--lavender);color:var(--dark);font-weight:700;font-size:.78rem;padding:.3rem .7rem;border-radius:999px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:.9rem 1.4rem;border-radius:999px;font-weight:700;z-index:3000;transition:.3s;box-shadow:var(--shadow);max-width:92%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{background:var(--dark);color:rgba(255,255,255,.75);padding:3rem 0 1.5rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+footer h4{color:#fff;margin-bottom:.8rem;font-family:'Sora',sans-serif}footer a{display:block;padding:.25rem 0}footer a:hover{color:var(--purple-light)}
+.copyright{text-align:center;padding-top:1.5rem;font-size:.85rem}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:999}
+@media(max-width:900px){.cards,.admin-grid{grid-template-columns:1fr}.year-grid{grid-template-columns:1fr 1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.week-grid .week-day:last-child{grid-column:span 2}nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1.2rem 5%;gap:1rem;box-shadow:var(--shadow);display:none}nav.open{display:flex}.menu-btn{display:block}header,.header-inner{position:relative}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.year-grid,.week-grid{grid-template-columns:1fr}.week-grid .week-day:last-child{grid-column:auto}.day-cell{min-height:74px;padding:.45rem}.day-num{width:26px;height:26px;font-size:.85rem}.mini-title{display:none}.form-grid{grid-template-columns:1fr}.period-title{min-width:150px;font-size:1.1rem}.logo-icon{height:38px}.logo-text{font-size:1.35rem}.header-inner .btn{display:none}.cal-card{padding:1rem}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo" aria-label="FCA Gestão de Condomínio">
+      <svg class="logo-icon" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 1 L42 12 L22 23 L2 12 Z" fill="currentColor" /><path d="M22 1 L42 12 L22 23 Z" fill="var(--logo-accent)" /><path d="M4 19 L22 29 L40 19 L40 26 L22 36 L4 26 Z" fill="currentColor" /><path d="M22 29 L40 19 L40 26 L22 36 Z" fill="var(--logo-accent)" /><path d="M4 31 L22 41 L40 31 L40 38 L22 48 L4 38 Z" fill="currentColor" /><path d="M22 41 L40 31 L40 38 L22 48 Z" fill="var(--logo-accent)" /></svg>
+      <span class="logo-text">FCA<small>Gestão de Condomínio</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    <nav id="nav">
+      <a href="#calendario">Calendário</a><a href="#como-usar">Como usar</a>
+      <button class="btn btn-dark btn-sm" id="navAdminBtn" type="button">🔒 Área do Administrador</button>
+    </nav>
+    <button class="btn btn-dark btn-sm" id="topAdminBtn" type="button">🔒 Administrador</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container">
+      <span class="eyebrow">Planejamento FCA</span>
+      <h1>Calendário <span>2027</span></h1>
+      <p>Feriados, aniversários de síndicos, assembleias e compromissos dos condomínios — em um só lugar, para planejar o ano com tranquilidade. Toque em um dia para ver o que está marcado.</p>
+    </div>
+  </section>
+
+  <section class="section" id="calendario" style="padding-top:2.5rem">
+    <div class="container">
+      <div class="toolbar">
+        <div class="nav-group">
+          <button class="icon-btn" id="prevBtn" aria-label="Período anterior">‹</button>
+          <button class="btn btn-outline-l btn-sm" id="todayBtn" type="button">Hoje</button>
+          <button class="icon-btn" id="nextBtn" aria-label="Próximo período">›</button>
+        </div>
+        <div class="period-title" id="periodTitle">Janeiro de 2027</div>
+        <div class="segmented" role="tablist" aria-label="Visualização">
+          <button data-view="week" type="button">Semana</button>
+          <button data-view="month" type="button" class="active">Mês</button>
+          <button data-view="year" type="button">Ano</button>
+        </div>
+      </div>
+
+      <div class="cal-card">
+        <div class="legend" id="legendBar"></div>
+        <div id="calendarArea" aria-live="polite"></div>
+      </div>
+      <p class="hint" style="margin-top:1rem">💡 <strong>Visitante:</strong> clique em qualquer dia para ver os compromissos. <strong>Administrador:</strong> use a área restrita para adicionar feriados, aniversários e editar as cores da legenda. Os dados ficam salvos neste navegador (localStorage).</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="como-usar">
+    <div class="container">
+      <span class="eyebrow">Como usar</span>
+      <h2 class="section-title">Simples para quem visita, flexível para quem administra.</h2>
+      <div class="cards">
+        <article class="card"><div class="card-icon">📅</div><h3>Semana, mês e ano</h3><p>Alterne entre as visões pelos botões acima. Na visão do ano, toque em um mês para abri-lo em detalhe.</p></article>
+        <article class="card"><div class="card-icon">🔵</div><h3>Círculos coloridos</h3><p>Cada dia com compromisso mostra bolinhas na cor da categoria — exatamente como na legenda. Sem compromisso, sem bolinha.</p></article>
+        <article class="card"><div class="card-icon">🎨</div><h3>Legenda editável</h3><p>No painel do administrador você renomeia categorias, troca cores, cria novas (ex.: “Aniversário de síndico”) e apaga as que não usar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="administrador">
+    <div class="container">
+      <span class="eyebrow">Área restrita</span>
+      <h2 class="section-title">Administrador</h2>
+      <p class="section-sub">Entre para adicionar e editar feriados, aniversários de síndicos e demais datas, e para personalizar a legenda.</p>
+
+      <form id="loginForm" style="max-width:480px;margin-top:2rem">
+        <h3>Entrar</h3>
+        <label>Senha do administrador*<input type="password" id="pinInput" required placeholder="Senha padrão: 2027 (troque no código)" autocomplete="current-password" /></label>
+        <button class="btn btn-primary btn-block" type="submit" style="justify-content:center">Entrar →</button>
+        <p class="hint">⚠️ A senha padrão é <strong>2027</strong> e pode ser trocada na constante <code>ADMIN_PIN</code> no final deste arquivo. Como não há servidor, a proteção é visual (ideal para uso interno/planejamento).</p>
+      </form>
+
+      <div id="adminPanel" class="hidden">
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem">
+          <button class="btn btn-outline-l btn-sm" id="logoutBtn" type="button">Sair do admin</button>
+          <button class="btn btn-outline-l btn-sm" id="exportBtn" type="button">⬇ Exportar dados (JSON)</button>
+          <label class="btn btn-outline-l btn-sm" style="display:inline-flex">⬆ Importar<input type="file" id="importInput" accept="application/json" class="hidden" /></label>
+          <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Limpar tudo</button>
+        </div>
+
+        <div class="admin-grid">
+          <div>
+            <form id="eventForm">
+              <h3 id="eventFormTitle">Novo compromisso</h3>
+              <label>Título *<input id="evTitle" required placeholder="Ex.: Aniversário do síndico João / Feriado municipal" /></label>
+              <div class="form-grid">
+                <label>Data *<input type="date" id="evDate" required min="2027-01-01" max="2027-12-31" /></label>
+                <label>Horário<input type="time" id="evTime" /></label>
+              </div>
+              <div class="form-grid">
+                <label>Categoria (legenda)<select id="evCategory"></select></label>
+                <label>Condomínio / Síndico<input id="evPerson" placeholder="Ex.: Ed. Alphaville — Sr. Paulo" /></label>
+              </div>
+              <label>Detalhes<textarea id="evDesc" rows="3" placeholder="Observações, local, pauta da assembleia..."></textarea></label>
+              <label class="check"><input type="checkbox" id="evRecurrent" /> Repetir todo ano (útil para aniversários de síndicos)</label>
+              <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+                <button class="btn btn-primary" type="submit" id="saveEvBtn">Salvar compromisso</button>
+                <button class="btn btn-outline-l hidden" type="button" id="cancelEditBtn">Cancelar edição</button>
+              </div>
+            </form>
+
+            <div class="panel" style="margin-top:1.5rem">
+              <h3>Compromissos cadastrados</h3>
+              <div id="eventList"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>🎨 Editar legenda</h3>
+            <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">Renomeie, troque a cor ou exclua. As alterações aparecem na hora nos dias do calendário.</p>
+            <div id="catList"></div>
+            <form id="catForm" style="box-shadow:none;margin-top:1.2rem;padding:0;border:0">
+              <div class="form-grid">
+                <label>Nova categoria<input id="newCatName" required placeholder="Ex.: Dedetização" /></label>
+                <label>Cor<input type="color" id="newCatColor" value="#5A4B8C" /></label>
+              </div>
+              <button class="btn btn-dark btn-sm" type="submit">Adicionar à legenda</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="logo logo-light"><svg class="logo-icon" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 1 L42 12 L22 23 L2 12 Z" fill="currentColor" /><path d="M22 1 L42 12 L22 23 Z" fill="var(--logo-accent)" /><path d="M4 19 L22 29 L40 19 L40 26 L22 36 L4 26 Z" fill="currentColor" /><path d="M22 29 L40 19 L40 26 L22 36 Z" fill="var(--logo-accent)" /><path d="M4 31 L22 41 L40 31 L40 38 L22 48 L4 38 Z" fill="currentColor" /><path d="M22 41 L40 31 L40 38 L22 48 Z" fill="var(--logo-accent)" /></svg><span class="logo-text">FCA<small>Gestão de Condomínio</small></span></a>
+        <p style="margin-top:1rem">Gestão profissional, transparente e humanizada para condomínios residenciais e comerciais.</p>
+      </div>
+      <div><h4>Navegação</h4><a href="#calendario">Calendário 2027</a><a href="#como-usar">Como usar</a><a href="#administrador">Administrador</a></div>
+      <div><h4>Contato</h4><a href="tel:+5575981366761">(75) 98136-6761</a><a href="mailto:contato@fca.adm.br">contato@fca.adm.br</a><a href="#inicio">Feira de Santana - BA</a></div>
+    </div>
+    <p class="copyright">© <span id="year"></span> FCA - Gestão de Condomínios. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5575981366761?text=Ol%C3%A1!%20Vim%20pelo%20Calend%C3%A1rio%202027%20da%20FCA." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">💬</a>
+
+<div id="dayModal" class="modal-back hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head"><div><span class="eyebrow" id="modalDow"></span><h3 id="modalTitle" style="font-size:1.5rem;margin-top:.3rem"></h3></div><button class="icon-btn" id="closeModal" aria-label="Fechar">✕</button></div>
+    <div id="modalBody"></div>
+    <button class="btn btn-outline-l btn-sm hidden" id="modalAddBtn" type="button" style="margin-top:1.2rem">➕ Adicionar compromisso neste dia</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+// 🔑 Troque a senha do administrador aqui:
+const ADMIN_PIN = "2027";
+const YEAR = 2027;
+const LS_EVENTS = "fca2027_events_v1";
+const LS_CATS = "fca2027_categories_v1";
+const DEFAULT_CATS = [
+  {id:"feriado", name:"Feriado", color:"#E11D48"},
+  {id:"aniversario", name:"Aniversário de síndico", color:"#7C3AED"},
+  {id:"assembleia", name:"Assembleia", color:"#2563EB"},
+  {id:"manutencao", name:"Manutenção", color:"#D97706"},
+  {id:"planejamento", name:"Planejamento / Evento", color:"#059669"}
+];
+const MONTHS = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW_SHORT = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DOW_MIN = ["S","T","Q","Q","S","S","D"]; // ordem Seg..Dom (visão anual)
+
+let categories = load(LS_CATS, DEFAULT_CATS);
+let events = load(LS_EVENTS, []); // começa vazio: você cadastra os feriados/datas
+let view = "month";
+let cursor = new Date(YEAR, 0, 1);
+let selectedISO = iso(new Date(YEAR, 0, 1));
+let editingId = null;
+let modalISO = null;
+
+const $ = s => document.querySelector(s);
+const area = $("#calendarArea");
+function load(k, fb){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; }catch{ return structuredClone(fb); } }
+function save(){ localStorage.setItem(LS_EVENTS, JSON.stringify(events)); localStorage.setItem(LS_CATS, JSON.stringify(categories)); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function iso(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parseISO(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function catById(id){ return categories.find(c => c.id === id) || {name:"Outro", color:"#94A3B8"}; }
+function eventsOn(dateISO){
+  return events.filter(e => e.date === dateISO || (e.recurrent && e.date && e.date.slice(5) === dateISO.slice(5)))
+    .sort((a,b) => (a.time||"").localeCompare(b.time||""));
+}
+function isAdmin(){ return sessionStorage.getItem("fca2027_admin") === "1"; }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"), 2600); }
+function mondayOf(d){ const x=new Date(d); const diff=(x.getDay()+6)%7; x.setDate(x.getDate()-diff); x.setHours(0,0,0,0); return x; }
+function fmtLong(d){ return d.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long", year:"numeric"}); }
+function fmtShort(s){ return parseISO(s).toLocaleDateString("pt-BR"); }
+
+function renderLegend(){
+  $("#legendBar").innerHTML = `<span class="legend-title">Legenda</span>` + (categories.length
+    ? categories.map(c => `<span class="legend-item"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span>`).join("")
+    : `<span class="legend-item">Nenhuma categoria</span>`);
+}
+
+function dotsHTML(dateISO, page){
+  const evs = eventsOn(dateISO);
+  if(!evs.length) return "";
+  const cats = [...new Map(evs.map(e => [e.category, catById(e.category)])).values()];
+  if(page === "year") return `<span class="dot" style="background:${esc(cats[0].color)};position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:5px;height:5px"></span>`;
+  const shown = cats.slice(0,4).map(c => `<span class="dot" style="background:${esc(c.color)}" title="${esc(c.name)}"></span>`).join("");
+  return `<span class="dots">${shown}${cats.length>4?`<span class="mini-title">+${cats.length-4}</span>`:""}</span>`;
+}
+
+function renderMonth(){
+  const y=cursor.getFullYear(), m=cursor.getMonth();
+  $("#periodTitle").textContent = `${MONTHS[m]} de ${y}`;
+  const first=new Date(y,m,1), offset=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  const todayISO = iso(new Date());
+  let html = `<div class="dow-head">${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d,i)=>`<span class="${i>4?"weekend":""}">${d}</span>`).join("")}</div><div class="month-grid">`;
+  for(let i=0;i<offset;i++) html += `<div class="day-cell blank"></div>`;
+  for(let d=1; d<=days; d++){
+    const date=new Date(y,m,d), k=iso(date), evs=eventsOn(k), dow=date.getDay();
+    const dowName = date.toLocaleDateString("pt-BR",{weekday:"long"});
+    html += `<button type="button" class="day-cell ${dow===0||dow===6?"weekend":""} ${k===selectedISO?"selected":""} ${k===todayISO?"today":""}" data-day="${k}" aria-label="${d} de ${MONTHS[m]}, ${dowName}${evs.length?`, ${evs.length} compromisso(s)`:""}">
+      <span class="day-num">${d}</span><span class="day-dow">${DOW_SHORT[dow]}</span>
+      ${evs[0]?`<span class="mini-title">${esc(evs[0].title)}</span>`:""}
+      ${dotsHTML(k,"month")}</button>`;
+  }
+  html += `</div>`;
+  area.innerHTML = html;
+}
+
+function renderWeek(){
+  const start = mondayOf(cursor), end = new Date(start); end.setDate(end.getDate()+6);
+  const fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3).toLowerCase()}`;
+  $("#periodTitle").textContent = `${fmt(start)} – ${fmt(end)} de ${YEAR}`;
+  let html = `<div class="week-grid">`;
+  for(let i=0;i<7;i++){
+    const date=new Date(start); date.setDate(date.getDate()+i);
+    const k=iso(date), evs=eventsOn(k);
+    html += `<button type="button" class="week-day ${k===selectedISO?"selected":""}" data-day="${k}">
+      <span class="wd">${date.toLocaleDateString("pt-BR",{weekday:"short"})}</span>
+      <strong>${date.getDate()} de ${MONTHS[date.getMonth()]}</strong>
+      ${evs.length ? `<ul>${evs.map(e=>{const c=catById(e.category); return `<li><span class="dot" style="background:${esc(c.color)};margin-top:6px"></span><span>${e.time?esc(e.time)+" · ":""}${esc(e.title)}</span></li>`;}).join("")}</ul>` : `<p class="empty-day">Sem eventos</p>`}
+    </button>`;
+  }
+  area.innerHTML = html + `</div>`;
+}
+
+function renderYear(){
+  $("#periodTitle").textContent = `${YEAR}`;
+  let html = `<div class="year-grid">`;
+  for(let m=0;m<12;m++){
+    const first=new Date(YEAR,m,1), offset=(first.getDay()+6)%7, days=new Date(YEAR,m+1,0).getDate();
+    let cells = "";
+    for(let i=0;i<offset;i++) cells += `<span class="out">.</span>`;
+    for(let d=1;d<=days;d++){
+      const date=new Date(YEAR,m,d), k=iso(date), dow=date.getDay();
+      cells += `<span class="${evs=>0} ${eventsOn(k).length?"has":""} ${dow===0?"sun":""}" title="${d} de ${MONTHS[m]}">${d}${eventsOn(k).length?dotsHTML(k,"year"):""}</span>`;
+    }
+    html += `<button type="button" class="mini-month" data-month="${m}"><h3>${MONTHS[m]}</h3><div class="mini-head">${DOW_MIN.map(x=>`<span>${x}</span>`).join("")}</div><div class="mini-days">${cells}</div></button>`;
+  }
+  area.innerHTML = html + `</div>`;
+}
+
+function render(){
+  renderLegend();
+  if(view==="month") renderMonth(); else if(view==="week") renderWeek(); else renderYear();
+  $("#prevBtn").disabled = (view==="year") || (view==="month" && cursor.getFullYear()===YEAR && cursor.getMonth()===0) || (view==="week" && iso(mondayOf(cursor)) <= `${YEAR}-01-01` && mondayOf(cursor) <= new Date(YEAR,0,1));
+  $("#nextBtn").disabled = (view==="year") || (view==="month" && cursor.getMonth()===11);
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view===view));
+}
+
+// ===== Modal do dia (visitante) =====
+function openDay(k){
+  selectedISO = k; modalISO = k;
+  const date = parseISO(k), evs = eventsOn(k);
+  $("#modalDow").textContent = date.toLocaleDateString("pt-BR",{weekday:"long"});
+  $("#modalTitle").textContent = `${date.getDate()} de ${MONTHS[date.getMonth()]} de ${YEAR}`;
+  $("#modalBody").innerHTML = evs.length ? evs.map(e=>{
+    const c=catById(e.category);
+    return `<div class="day-event"><span class="chip"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span>
+      <h4 style="margin:.6rem 0 .2rem;color:var(--dark);font-family:'Sora',sans-serif">${esc(e.title)}</h4>
+      <p>${e.time ? "🕐 "+esc(e.time)+"<br>" : ""}${e.person ? "📍 "+esc(e.person)+"<br>" : ""}${e.recurrent ? "🔁 Repete todo ano<br>" : ""}${esc(e.desc||"")}</p></div>`;
+  }).join("") : `<p style="color:var(--muted);margin-top:1rem">Nenhum compromisso neste dia. ${isAdmin() ? "Use o botão abaixo para adicionar um." : ""}</p>`;
+  $("#modalAddBtn").classList.toggle("hidden", !isAdmin());
+  $("#dayModal").classList.remove("hidden");
+  render();
+}
+$("#closeModal").addEventListener("click", () => $("#dayModal").classList.add("hidden"));
+$("#dayModal").addEventListener("click", e => { if(e.target.id==="dayModal") e.target.classList.add("hidden"); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") $("#dayModal").classList.add("hidden"); });
+$("#modalAddBtn").addEventListener("click", () => {
+  $("#dayModal").classList.add("hidden");
+  resetEventForm(); $("#evDate").value = modalISO;
+  document.querySelector("#administrador").scrollIntoView({behavior:"smooth"});
+  $("#evTitle").focus();
+});
+area.addEventListener("click", e => {
+  const day = e.target.closest("[data-day]");
+  const monthBtn = e.target.closest("[data-month]");
+  if(day) openDay(day.dataset.day);
+  else if(monthBtn){ cursor = new Date(YEAR, Number(monthBtn.dataset.month), 1); view="month"; render(); }
+});
+
+// ===== Navegação =====
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { view=b.dataset.view; render(); }));
+$("#prevBtn").addEventListener("click", () => {
+  if(view==="month") cursor = new Date(Math.max(YEAR,cursor.getFullYear()), Math.max(0,cursor.getMonth()-1), 1);
+  else if(view==="week"){ cursor = new Date(cursor); cursor.setDate(cursor.getDate()-7); if(cursor < new Date(YEAR,0,1)) cursor=new Date(YEAR,0,1); }
+  render();
+});
+$("#nextBtn").addEventListener("click", () => {
+  if(view==="month") cursor = new Date(YEAR, Math.min(11,cursor.getMonth()+1), 1);
+  else if(view==="week"){ cursor = new Date(cursor); cursor.setDate(cursor.getDate()+7); if(cursor > new Date(YEAR,11,31)) cursor=new Date(YEAR,11,31); }
+  render();
+});
+$("#todayBtn").addEventListener("click", () => {
+  const now = new Date();
+  cursor = now.getFullYear()===YEAR ? now : new Date(YEAR,0,1);
+  selectedISO = iso(cursor); view = "month"; render();
+});
+
+// ===== Admin: login =====
+function refreshAdminUI(){
+  $("#loginForm").classList.toggle("hidden", isAdmin());
+  $("#adminPanel").classList.toggle("hidden", !isAdmin());
+  const label = isAdmin() ? "🔓 Administrador" : "🔒 Administrador";
+  $("#topAdminBtn").textContent = label; $("#navAdminBtn").textContent = label;
+  if(isAdmin()){ renderCatSelect(); renderAdminCats(); renderAdminEvents(); }
+}
+function goAdmin(){ document.querySelector("#administrador").scrollIntoView({behavior:"smooth"}); if(!isAdmin()) setTimeout(()=>$("#pinInput").focus(),350); }
+$("#topAdminBtn").addEventListener("click", goAdmin);
+$("#navAdminBtn").addEventListener("click", goAdmin);
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if($("#pinInput").value === ADMIN_PIN){ sessionStorage.setItem("fca2027_admin","1"); $("#pinInput").value=""; refreshAdminUI(); toast("Bem-vindo(a), administrador(a)! ✅"); }
+  else toast("Senha incorreta. Tente novamente.");
+});
+$("#logoutBtn").addEventListener("click", () => { sessionStorage.removeItem("fca2027_admin"); refreshAdminUI(); toast("Você saiu da área de administrador."); });
+
+// ===== Admin: categorias / legenda =====
+function renderCatSelect(keep){
+  const sel = $("#evCategory"), prev = keep ?? sel.value;
+  sel.innerHTML = categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  if([...sel.options].some(o => o.value===prev)) sel.value = prev;
+}
+function renderAdminCats(){
+  const box = $("#catList");
+  box.innerHTML = categories.length ? categories.map(c => `
+    <div class="cat-row">
+      <span class="dot" style="background:${esc(c.color)};width:16px;height:16px"></span>
+      <input type="text" data-cat-name="${esc(c.id)}" value="${esc(c.name)}" aria-label="Nome da categoria" />
+      <input type="color" data-cat-color="${esc(c.id)}" value="${esc(c.color)}" aria-label="Cor da categoria" />
+      <button type="button" class="small-btn danger" data-cat-del="${esc(c.id)}">Excluir</button>
+    </div>`).join("") : `<p style="color:var(--muted)">Nenhuma categoria. Adicione abaixo.</p>`;
+}
+$("#catList").addEventListener("input", e => {
+  const nameEl = e.target.closest("[data-cat-name]"), colorEl = e.target.closest("[data-cat-color]");
+  if(nameEl){ const c=categories.find(x=>x.id===nameEl.dataset.catName); if(c){ c.name=nameEl.value; save(); renderLegend(); renderCatSelect(c.id); } }
+  if(colorEl){ const c=categories.find(x=>x.id===colorEl.dataset.catColor); if(c){ c.color=colorEl.value; save(); renderLegend(); renderAdminCatsSoft(c.id); } }
+});
+function renderAdminCatsSoft(activeId){
+  // Atualiza só a bolinha da linha, sem perder o foco do seletor de cor:
+  document.querySelectorAll("#catList .cat-row").forEach(row => {
+    const input = row.querySelector("[data-cat-color]");
+    const dot = row.querySelector(".dot");
+    if(input && dot) dot.style.background = input.value;
+  });
+  render(); renderAdminEvents();
+}
+$("#catList").addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat-del]"); if(!btn) return;
+  const c = categories.find(x=>x.id===btn.dataset.catDel);
+  const inUse = events.some(ev => ev.category===c.id);
+  if(!confirm(`Excluir a categoria "${c.name}"?${inUse ? "\nOs compromissos dela ficarão sem categoria (cinza)." : ""}`)) return;
+  categories = categories.filter(x=>x.id!==c.id);
+  events.forEach(ev => { if(ev.category===c.id) ev.category=""; });
+  save(); renderAdminCats(); renderCatSelect(); renderAdminEvents(); render();
+});
+$("#catForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#newCatName").value.trim(); if(!name) return;
+  categories.push({id:"cat"+Date.now(), name, color:$("#newCatColor").value});
+  save(); $("#newCatName").value=""; renderAdminCats(); renderCatSelect(categories[categories.length-1].id); render();
+  toast("Categoria adicionada à legenda 🎨");
+});
+
+// ===== Admin: eventos =====
+function resetEventForm(){
+  editingId = null;
+  $("#eventForm").reset(); $("#evDate").value = iso(cursor);
+  $("#eventFormTitle").textContent = "Novo compromisso";
+  $("#saveEvBtn").textContent = "Salvar compromisso";
+  $("#cancelEditBtn").classList.add("hidden");
+  renderCatSelect();
+}
+$("#cancelEditBtn").addEventListener("click", resetEventForm);
+$("#eventForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = { title:$("#evTitle").value.trim(), date:$("#evDate").value, time:$("#evTime").value,
+    category:$("#evCategory").value, person:$("#evPerson").value.trim(), desc:$("#evDesc").value.trim(), recurrent:$("#evRecurrent").checked };
+  if(!data.title || !data.date){ toast("Preencha título e data."); return; }
+  if(editingId){ const i=events.findIndex(x=>x.id===editingId); if(i>-1) events[i]={...events[i],...data}; toast("Compromisso atualizado ✅"); }
+  else { events.push({id:"ev"+Date.now(), ...data}); toast("Compromisso adicionado ✅"); }
+  save(); cursor = parseISO(data.date.slice(0,4)==="2027" ? data.date : `${YEAR}-01-01`); if(data.date.startsWith(String(YEAR))) cursor=parseISO(data.date);
+  resetEventForm(); renderAdminEvents(); render();
+});
+function renderAdminEvents(){
+  const box = $("#eventList");
+  if(!events.length){ box.innerHTML = `<p style="color:var(--muted)">Nenhum compromisso ainda. Adicione o primeiro feriado ou aniversário acima.</p>`; return; }
+  const sorted = [...events].sort((a,b)=> (a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  box.innerHTML = sorted.map(ev=>{
+    const c=catById(ev.category), d=parseISO(ev.date.length===10?ev.date:`${YEAR}-${ev.date.slice(5)}`);
+    return `<div class="event-row"><div style="display:flex;gap:.6rem"><span class="dot" style="background:${esc(c.color)};margin-top:7px"></span>
+      <div><strong style="color:var(--dark)">${esc(ev.title)}</strong><div class="meta">${fmtShort(ev.date.length===10?ev.date:`${YEAR}-${ev.date.slice(5)}`)} · ${d.toLocaleDateString("pt-BR",{weekday:"short"})} ${ev.time?"· "+esc(ev.time):""} · ${esc(c.name)}${ev.person?" · "+esc(ev.person):""}${ev.recurrent?" · 🔁 todo ano":""}</div></div></div>
+      <div class="row-actions"><button type="button" class="small-btn" data-ev-edit="${ev.id}">Editar</button><button type="button" class="small-btn danger" data-ev-del="${ev.id}">Excluir</button></div></div>`;
+  }).join("");
+}
+$("#eventList").addEventListener("click", e => {
+  const edit = e.target.closest("[data-ev-edit]"), del = e.target.closest("[data-ev-del]");
+  if(edit){
+    const ev = events.find(x=>x.id===edit.dataset.evEdit); if(!ev) return;
+    editingId = ev.id;
+    $("#evTitle").value=ev.title; $("#evDate").value=ev.date; $("#evTime").value=ev.time||""; $("#evPerson").value=ev.person||""; $("#evDesc").value=ev.desc||""; $("#evRecurrent").checked=!!ev.recurrent;
+    renderCatSelect(ev.category);
+    $("#eventFormTitle").textContent="Editar compromisso"; $("#saveEvBtn").textContent="Salvar alterações"; $("#cancelEditBtn").classList.remove("hidden");
+    $("#eventForm").scrollIntoView({behavior:"smooth"}); $("#evTitle").focus();
+  }
+  if(del){
+    const ev = events.find(x=>x.id===del.dataset.evDel);
+    if(ev && confirm(`Excluir "${ev.title}"?`)){ events = events.filter(x=>x.id!==ev.id); save(); renderAdminEvents(); render(); toast("Compromisso excluído."); }
+  }
+});
+
+// ===== Exportar / importar / limpar =====
+$("#exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({categories, events}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "calendario-2027-fca.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+$("#importInput").addEventListener("change", async e => {
+  const file = e.target.files[0]; if(!file) return;
+  try{ const data = JSON.parse(await file.text());
+    if(Array.isArray(data.categories)) categories = data.categories;
+    if(Array.isArray(data.events)) events = data.events;
+    save(); renderAdminCats(); renderCatSelect(); renderAdminEvents(); render(); toast("Dados importados ✅");
+  }catch{ toast("Arquivo inválido."); }
+  e.target.value="";
+});
+$("#resetBtn").addEventListener("click", () => {
+  if(!confirm("Apagar TODOS os compromissos e restaurar a legenda padrão?")) return;
+  events=[]; categories=structuredClone(DEFAULT_CATS); save();
+  renderAdminCats(); renderCatSelect(); renderAdminEvents(); resetEventForm(); render(); toast("Calendário limpo.");
+});
+
+// Header / menu (igual ao site FCA)
+$("#year").textContent = new Date().getFullYear();
+window.addEventListener("scroll", () => $("#header").classList.toggle("scrolled", window.scrollY > 10));
+$("#menuBtn").addEventListener("click", () => $("#nav").classList.toggle("open"));
+document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+
+resetEventForm(); refreshAdminUI(); render();
+</script>
+</body>
+</html>
